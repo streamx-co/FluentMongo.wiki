@@ -1,16 +1,24 @@
 Restaurant repository example:
 
 ```java
+import static co.streamx.fluent.mongo.grammar.FluentFilters.eq;
+import static co.streamx.fluent.mongo.grammar.FluentSorts.descending;
+import static co.streamx.fluent.mongo.grammar.FluentUpdates.combine;
+import static co.streamx.fluent.mongo.grammar.FluentUpdates.currentDate;
+import static co.streamx.fluent.mongo.grammar.FluentUpdates.set;
+
 public class RestaurantRepository {
 
-    private static final QueryBuilder<Restaurant> builder = FluentMongo.queryBuilder(Restaurant.class);
+    private static final QueryBuilder<Restaurant> builder =
+                         FluentMongo.queryBuilder(Restaurant.class);
 
     @Autowired
     private MongoCollection<Restaurant> collection;
 
     public MongoIterable<Restaurant> getBestInCategory(int minStars, String category) {
 
-        Bson filter = builder.filter(r -> r.getStars() >= minStars && r.getCategories().contains(category));
+        Bson filter = builder.filter(r -> r.getStars() >= minStars &&
+                                          r.getCategories().contains(category));
         Bson order = builder.sort(r -> descending(r.getStars()));
 
         return collection.find(filter).sort(order);
@@ -18,7 +26,8 @@ public class RestaurantRepository {
 
     public void updatePhone(String id, String phone) {
         Bson filter = builder.filter(r -> eq(id));
-        Bson update = builder.update(r -> combine(set(r.getContact().getPhone(), phone), currentDate(r.getLastModified())));
+        Bson update = builder.update(r -> combine(set(r.getContact().getPhone(), phone),
+                                                  currentDate(r.getLastModified())));
 
         collection.updateOne(filter, update);
     }
