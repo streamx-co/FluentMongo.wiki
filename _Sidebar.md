@@ -2,4 +2,4 @@
 
 * [[Introduction|Home]]
 * [[Setup]]
-* [[Example Repository|Example]]
+<!-- * [[Example Repository|Example]] -->

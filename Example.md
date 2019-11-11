@@ -8,6 +8,7 @@ import static co.streamx.fluent.mongo.grammar.FluentUpdates.currentDate;
 import static co.streamx.fluent.mongo.grammar.FluentUpdates.set;
 
 // 100% type safe, compiler verified and refactoring friendly
+@Service
 public class RestaurantRepository {
 
     private static final QueryBuilder<Restaurant> builder =
