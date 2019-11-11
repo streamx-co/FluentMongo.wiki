@@ -7,6 +7,7 @@ import static co.streamx.fluent.mongo.grammar.FluentUpdates.combine;
 import static co.streamx.fluent.mongo.grammar.FluentUpdates.currentDate;
 import static co.streamx.fluent.mongo.grammar.FluentUpdates.set;
 
+// 100% type safe, compiler verified and refactoring friendly
 public class RestaurantRepository {
 
     private static final QueryBuilder<Restaurant> builder =
@@ -15,6 +16,7 @@ public class RestaurantRepository {
     @Autowired
     private MongoCollection<Restaurant> collection;
 
+    // arguments are captured and passed automatically
     public MongoIterable<Restaurant> getBestInCategory(int minStars, String category) {
 
         Bson filter = builder.filter(r -> r.getStars() >= minStars &&
