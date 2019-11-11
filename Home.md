@@ -13,8 +13,8 @@ collection.find(and(gte("stars", 2), lt("stars", 5), eq("categories", "Bakery"))
 The following example specifies the same filter condition using FluentMongo:
 
 ```java
-collection.find(builder.filter(r -> r.getStars() >= 2 && r.getStars() < 5
-                                                 && r.getCategories().contains("Bakery")));
+collection.find(builder.filter(r -> r.getStars() >= 2 && r.getStars() < 5 &&
+                                    r.getCategories().contains("Bakery")));
 ```
 
 No hard coded strings like `eq("categories", "Bakery")` or strange operators like `lt("stars", 5)`. The filter is a **normal** Java expression, with intellisense, refactoring friendly and compiler verified type safety. Moreover, we even let write `r.getCategories().contains("Bakery")` to make the expression as readable and type safe as possible.
@@ -24,8 +24,8 @@ The full [Sort with Projection](https://mongodb.github.io/mongo-java-driver/3.11
 ```java
 QueryBuilder<Restaurant> builder = FluentMongo.queryBuilder(Restaurant.class);
 
-Bson filter     = builder.filter(r -> r.getStars() >= 2 && r.getStars() < 5
-                                                    r.getCategories().contains("Bakery"));
+Bson filter     = builder.filter(r -> r.getStars() >= 2 && r.getStars() < 5 &&
+                                      r.getCategories().contains("Bakery"));
 Bson sort       = builder.sort(r -> ascending(r.getName()));
 Bson projection = builder.project(r -> fields(
                                     include(r.getName(), r.getStars(), r.getCategories()),
