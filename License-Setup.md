@@ -5,7 +5,7 @@ After completing your purshase you will receive a mail containing your Product k
 
 ![License File](licfile.PNG).
 
-You are done! When running, FluentJPA will print a message like this:
+You are done! When running, FluentMongo will print a message like this:
 
 ```txt
 ############################################################################
