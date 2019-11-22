@@ -29,7 +29,7 @@ Though not strictly required, greatly helps by removing the [boilerplate code](h
 
 ## Method Coloring
 
-For better readability it's possible to change coloring for SQL mapped methods in IDE (`SELECT`, `FROM`, etc). Try `RGB: 0,64,128` without *Italic* effect.
+For better readability it's possible to change coloring for Mongo mapped methods in IDE (`all`, `exists`, etc). Try `RGB: 0,64,128` without *Italic* effect.
 
 **Eclipse users**: Java > Editor > Syntax Coloring. Expand Java and change coloring for <u>*Static Method Invocations*</u> and <u>*Abstract Method Invocations*</u>.
 
